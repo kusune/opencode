@@ -277,7 +277,11 @@ function HomeServerRow(props: {
           labels={serverMenuLabels(props.language)}
           canDefault={props.canDefaultServer()}
           isDefault={props.defaultServerKey() === ServerConnection.key(props.server)}
-          onEdit={props.onEditServer}
+          canRemove={!ServerConnection.builtin(props.server)}
+          onEdit={() => {
+            if (props.server.type !== "http") return
+            props.onEditServer(props.server)
+          }}
           onSetDefault={() => props.onSetDefaultServer(props.server)}
           onRemoveDefault={() => props.onSetDefaultServer(undefined)}
           onRemove={() => props.onRemoveServer(props.server)}
